@@ -1,77 +1,335 @@
-body {
-  margin: 0;
+:root {
+  --ink: #1c1f2b;
+  --muted: #646a7c;
+  --paper: #eceef3;
+  --surface: #ffffff;
+  --line: #d9dce6;
+  --accent: #7a1f3d;
+  --accent-dark: #5e1730;
+  --star: #e0a21b;
+  --radius: 14px;
 }
 
-.app {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  text-align: left;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Onest', 'Segoe UI', Arial, sans-serif;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* ---------- шапка і вкладки ---------- */
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .menu {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 20px;
+  gap: 8px;
+  overflow-x: auto;
 }
 
-.menu button {
-  padding: 8px 16px;
-  border: 1px solid #888;
-  border-radius: 4px;
-  background: #fff;
-  color: #222;
+.tab {
+  padding: 18px 14px 16px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.tab:focus-visible,
+.btn:focus-visible,
+.field input:focus-visible,
+.check input:focus-visible {
+  outline: 3px solid rgba(122, 31, 61, 0.35);
+  outline-offset: 2px;
+}
+
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+/* ---------- картка ---------- */
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* ---------- список даних ---------- */
+
+.details {
+  margin: 0;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.detail dt {
+  color: var(--muted);
+}
+
+.detail dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ---------- ресторан ---------- */
+
+.restaurant {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.photo-box {
+  position: relative;
+  min-height: 340px;
+  background: #d3d6e0;
+}
+
+.photo-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.restaurant-body {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stars {
+  display: flex;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.star {
+  color: var(--line);
+}
+
+.star.on {
+  color: var(--star);
+}
+
+.rating-number {
+  font-weight: 700;
+}
+
+.rating-max {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ---------- логін ---------- */
+
+.login {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 36px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-weight: 500;
+}
+
+.field input {
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafbfd;
+  color: var(--ink);
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  margin: 4px 0 8px;
+}
+
+.check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+
+.btn {
+  padding: 13px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.btn:disabled {
+  background: #c9ccd8;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.note {
+  margin: -8px 0 20px;
+  color: var(--muted);
+}
+
+.password-value {
+  letter-spacing: 1px;
+  word-break: break-all;
+}
+
+/* ---------- мобільні ---------- */
+
+@media (max-width: 700px) {
+  .restaurant {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-box {
+    min-height: 240px;
+  }
+
+  .restaurant-body,
+  .login {
+    padding: 24px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .detail {
+    grid-template-columns: 90px 1fr;
+  }
+}
+
+/* ---------- редагування ---------- */
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form .actions {
+  margin-top: 6px;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f1f2f6;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fbeaee;
+  color: #8a1a36;
   font-size: 15px;
 }
 
-.menu button.active {
-  background: #333;
-  color: #fff;
-}
-
-.app h1 {
-  text-align: center;
-}
-
-.info p {
-  font-size: 18px;
-  margin: 6px 0;
-}
-
-.photos {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.photo {
-  width: 240px;
-}
-
-.photo img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 6px;
-  background: #ddd;
-}
-
-.photo p {
-  text-align: center;
-  margin: 5px 0;
-}
-
-.review {
-  border-left: 4px solid #888;
-  padding: 5px 12px;
-  margin: 12px 0;
-}
-
-.review .title {
-  font-weight: bold;
+.restaurant-body .form .title {
+  margin-bottom: 6px;
 }
