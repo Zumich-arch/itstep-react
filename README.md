@@ -1,10 +1,13 @@
-# Домашні завдання — Модуль 4. Вступ до React
+# Todo List — стилізація через CSS Modules
 
 Запуск:
 
     npm install
     npm run dev
 
-Потім відкрити адресу з консолі (зазвичай http://localhost:5173).
+Перевірка типів і збірка:
 
-Фото для завдань 1 і 2 лежать у public/images (1.jpg, 2.jpg, 3.jpg).
+    npm run build
+
+Підхід до стилізації: CSS Modules + clsx. У src/index.css лише базовий reset,
+стилі кожного компонента лежать у файлі *.module.css поруч із ним.

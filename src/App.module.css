@@ -1,0 +1,22 @@
+.page {
+  min-height: 100vh;
+  padding: 48px 16px;
+  background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #dbeafe 100%);
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow:
+    0 20px 45px -15px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(226, 232, 240, 0.8);
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+}
