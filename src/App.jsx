@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import CityFunction from './task1/CityFunction.jsx';
-import CityClass from './task2/CityClass.jsx';
-import BookFunction from './task3/BookFunction.jsx';
-import BookClass from './task4/BookClass.jsx';
+import RestaurantPage from './components/Restaurant.jsx';
+import LoginForm from './components/LoginForm.jsx';
+
+function LoginPage() {
+  return <LoginForm title="Вхід в обліковий запис" />;
+}
 
 const pages = [
-  { id: 1, label: 'Завдання 1', component: CityFunction },
-  { id: 2, label: 'Завдання 2', component: CityClass },
-  { id: 3, label: 'Завдання 3', component: BookFunction },
-  { id: 4, label: 'Завдання 4', component: BookClass },
+  { id: 1, label: 'Завдання 1: Ресторан', component: RestaurantPage },
+  { id: 3, label: 'Завдання 3: Логін і пароль', component: LoginPage },
 ];
 
 function App() {
@@ -19,18 +19,22 @@ function App() {
 
   return (
     <div className="app">
-      <nav className="menu">
-        {pages.map((p) => (
-          <button
-            key={p.id}
-            className={p.id === current ? 'active' : ''}
-            onClick={() => setCurrent(p.id)}
-          >
-            {p.label}
-          </button>
-        ))}
-      </nav>
-      <Page />
+      <header className="header">
+        <nav className="menu">
+          {pages.map((p) => (
+            <button
+              key={p.id}
+              className={p.id === current ? 'tab active' : 'tab'}
+              onClick={() => setCurrent(p.id)}
+            >
+              {p.label}
+            </button>
+          ))}
+        </nav>
+      </header>
+      <main className="main">
+        <Page />
+      </main>
     </div>
   );
 }
