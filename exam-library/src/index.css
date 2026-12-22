@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f6ef; color: #243b30; font-family: system-ui, sans-serif; line-height: 1.45; }
+input, select, button { font: inherit; }
+button { padding: 8px 12px; border: 0; border-radius: 6px; background: #285740; color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap; }
+button:hover { background: #204534; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+a { color: #285740; text-decoration: none; }
+:focus-visible { outline: 2px solid #427a57; outline-offset: 2px; }

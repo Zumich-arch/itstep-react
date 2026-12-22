@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Мої завдання",
+    "slug": "pv511-04",
+    "scheme": "pv511-04",
+    "plugins": [
+      "expo-router"
+    ],
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "android": {
+      "package": "com.pv511.hw04"
+    },
+    "ios": {
+      "bundleIdentifier": "com.pv511.hw04"
+    },
+    "version": "3.0.0"
+  }
+}

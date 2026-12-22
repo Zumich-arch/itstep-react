@@ -1,0 +1,17 @@
+{
+  "name": "pv511-homework",
+  "private": true,
+  "workspaces": [
+    "home-work-00",
+    "home-work-01",
+    "home-work-02/rn-todo-list",
+    "home-work-03",
+    "home-work-04",
+    "home-work-05",
+    "home-work-06",
+    "home-work-07"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  }
+}

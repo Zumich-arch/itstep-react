@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Мої завдання",
+    "slug": "pv511-03",
+    "scheme": "pv511-03",
+    "plugins": [
+      "expo-router"
+    ],
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "android": {
+      "package": "com.pv511.hw03"
+    },
+    "ios": {
+      "bundleIdentifier": "com.pv511.hw03"
+    },
+    "version": "2.0.0"
+  }
+}
